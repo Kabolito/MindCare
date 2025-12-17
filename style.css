@@ -1,0 +1,148 @@
+/* style.css - Visual Final */
+
+/* 1. FUNDO DA TELA (Gradiente Suave) */
+.stApp { 
+    background-color: #e5ddd5 !important;
+    background-image: linear-gradient(180deg, #d9ded8 0%, #e5ddd5 100%);
+}
+
+/* 2. TIPOGRAFIA GERAL */
+h1, h2, h3, p, div, span, label, .stMarkdown { 
+    color: #111b21 !important; 
+}
+
+/* 3. CONTAINER PRINCIPAL (Efeito Vidro) */
+.block-container {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    margin-top: 0px !important;
+    padding-top: 15px !important;
+    padding-bottom: 5rem; 
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.5);
+    max-width: 700px; 
+    width: 100%;      
+}
+
+/* 4. ESCONDER BARRAS DE ROLAGEM E TRAVAR SIDEBAR */
+::-webkit-scrollbar { display: none; width: 0px; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+section[data-testid="stSidebar"] > div { scrollbar-width: none; }
+section[data-testid="stSidebar"] > div::-webkit-scrollbar { display: none; }
+div[data-testid="stSidebar"] + div, section[data-testid="stSidebar"] + div {
+    display: none !important; width: 0 !important; pointer-events: none !important;
+}
+
+/* 5. BALÕES DE CHAT */
+div[data-testid="stChatMessageContent"] {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+/* Usuário (Verde) */
+div[data-testid="stChatMessage"][data-testid="user"] div[data-testid="stChatMessageContent"] {
+    background-color: #d9fdd3 !important;
+    color: #111b21 !important;
+    border-top-right-radius: 0;
+    margin-left: 15%;
+}
+/* Robô (Branco) */
+div[data-testid="stChatMessage"][data-testid="assistant"] div[data-testid="stChatMessageContent"] {
+    background-color: #ffffff !important;
+    color: #111b21 !important;
+    border-top-left-radius: 0;
+    margin-right: 15%;
+}
+
+/* 6. SIDEBAR LIMPA */
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 0rem !important;
+    margin-top: -20px !important;
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: none;
+}
+
+/* 7. INPUT FIXO */
+.stChatInput {
+    position: fixed;
+    bottom: 20px;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 90% !important;
+    max-width: 700px !important;
+    z-index: 1000;
+}
+.stChatInput textarea {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 25px !important;
+}
+
+/* 8. CARTÃO DE RESULTADO (DARK MODE) - AQUI ESTÁ A MÁGICA */
+.result-card {
+    background-color: #0e1117; /* Fundo preto/azulado */
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    color: white !important; /* Força texto branco dentro do cartão */
+    font-family: sans-serif;
+    border: 1px solid #30333d;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+/* Título e textos dentro do cartão precisam de !important para vencer a regra geral */
+.result-card .result-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #ffffff !important;
+}
+.result-card .result-metric {
+    font-size: 12px;
+    color: #aeb5bc !important;
+    margin-bottom: 8px;
+}
+.result-card .result-desc {
+    font-size: 13px;
+    color: #d1d5db !important;
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+/* Barra de Progresso Customizada */
+.progress-bg {
+    background-color: #2b303b;
+    height: 8px;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+/* Pílula de Status */
+.status-pill {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.status-dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: rgba(255,255,255,0.9);
+}
